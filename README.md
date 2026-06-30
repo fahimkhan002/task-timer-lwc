@@ -29,6 +29,7 @@ and clock-style options exposed in the Lightning App Builder.
 | Height (px) | Minimum card height; 0 = auto |
 | Alignment | Left / Center / Right |
 | Density | Comfortable / Compact |
+<img width="1753" height="294" alt="image" src="https://github.com/user-attachments/assets/cb5ca390-97a5-4b66-b895-38f37b563850" />
 
 ## Create the unlocked package
 
