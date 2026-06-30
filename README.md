@@ -34,15 +34,18 @@ and clock-style options exposed in the Lightning App Builder.
 
 Prerequisites: Dev Hub enabled and authorised (e.g. as alias `DevHub`).
 
+> The package itself is already created — its alias/id lives in `sfdx-project.json`.
+> The one-time `sf package create` step below is only needed when starting fresh.
+
 ```bash
-# 1. Create the package (one-time; writes the alias + id into sfdx-project.json)
+# (one-time, already done) create the package
 sf package create --name "Task Timer" --package-type Unlocked --path force-app --target-dev-hub DevHub
 
-# 2. Create a version
+# create a new version each release
 sf package version create --package "Task Timer" --installation-key-bypass --wait 20 --target-dev-hub DevHub
 
-# 3. (optional) Promote for release installs
-sf package version promote --package "Task Timer@1.0.0-1" --target-dev-hub DevHub --no-prompt
+# (optional) promote for production / release installs
+sf package version promote --package "Task Timer@0.1.0-1" --target-dev-hub DevHub --no-prompt
 ```
 
 ## Test in a scratch org first (optional)
@@ -55,9 +58,18 @@ sf org open --target-org ttScratch
 
 ## Install into a sandbox / production
 
+Current version: **0.1.0-1** — Subscriber Package Version Id `04tNS000000TKcrYAG`
+
 ```bash
-sf package install --package "Task Timer@1.0.0-1" --target-org <orgAlias> --wait 10
+# by version alias
+sf package install --package "Task Timer@0.1.0-1" --target-org <orgAlias> --wait 10
+
+# or directly by the 04t id
+sf package install --package 04tNS000000TKcrYAG --target-org <orgAlias> --wait 10
 ```
+
+Or via browser:
+`https://login.salesforce.com/packaging/installPackage.apexp?p0=04tNS000000TKcrYAG`
 
 After install, add **Task Timer** to a record page in the Lightning App Builder and
 set the properties above.
