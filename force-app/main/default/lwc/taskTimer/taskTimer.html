@@ -1,0 +1,81 @@
+<template>
+    <!-- FIELD MODE: renders inline like a standard record field -->
+    <template if:true={isFieldMode}>
+        <div class={fieldClass}>
+            <span class="slds-form-element__label field-label">{currentLabel}</span>
+            <div class="slds-form-element__control">
+                <div class="slds-form-element__static field-value">
+                    <span class="fdot" style={dotStyle}></span>
+                    <template if:true={hasData}>{liveText}</template>
+                    <template if:false={hasData}>&mdash;</template>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- CARD MODE: the full visual stopwatch -->
+    <template if:false={isFieldMode}>
+        <div class={cardClass} style={containerStyle}>
+            <div class="timer-head">
+                <span class="pulse-dot"></span>
+                <span class="eyebrow">{currentLabel}</span>
+            </div>
+
+            <template if:true={hasData}>
+
+                <!-- Clock style: Cards -->
+                <template if:true={isCards}>
+                    <div class="cards">
+                        <div class="cell" data-cell="d">
+                            <div class="num">{days}</div>
+                            <div class="lbl">Days</div>
+                        </div>
+                        <div class="cell" data-cell="h">
+                            <div class="num">{hours}</div>
+                            <div class="lbl">Hours</div>
+                        </div>
+                        <div class="cell" data-cell="m">
+                            <div class="num">{minutes}</div>
+                            <div class="lbl">Minutes</div>
+                        </div>
+                        <div class="cell" data-cell="s">
+                            <div class="num">{seconds}</div>
+                            <div class="lbl">Seconds</div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Clock style: Digital -->
+                <template if:true={isDigital}>
+                    <div class="digital">
+                        <div class="dunit"><span class="dnum">{days}</span><span class="dlbl">Days</span></div>
+                        <span class="dcolon">:</span>
+                        <div class="dunit"><span class="dnum">{hours}</span><span class="dlbl">Hours</span></div>
+                        <span class="dcolon">:</span>
+                        <div class="dunit"><span class="dnum">{minutes}</span><span class="dlbl">Minutes</span></div>
+                        <span class="dcolon">:</span>
+                        <div class="dunit"><span class="dnum">{seconds}</span><span class="dlbl">Seconds</span></div>
+                    </div>
+                </template>
+
+                <!-- Clock style: Pill -->
+                <template if:true={isPill}>
+                    <div class="pill"><span class="pdot"></span><span>{shortText}</span></div>
+                </template>
+
+                <!-- Clock style: Minimal -->
+                <template if:true={isMinimal}>
+                    <div class="minimal">{liveText}</div>
+                </template>
+
+                <template if:true={isDone}>
+                    <div class="total-line">Total handling time: <b>{totalText}</b></div>
+                </template>
+            </template>
+
+            <template if:false={hasData}>
+                <div class="empty">No start date available yet.</div>
+            </template>
+        </div>
+    </template>
+</template>

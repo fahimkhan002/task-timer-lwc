@@ -1,0 +1,293 @@
+:host {
+    /* ===== ENET BRAND TOKENS — yahin change karke branding adjust hoti hai ===== */
+    --enet-bg-1: #0a2129;
+    --enet-bg-2: #0e2d38;
+    --enet-card: #14323d;
+    --enet-card-edge: #1f4554;
+    --enet-accent: #1ec8de;
+    --enet-success: #2fd29a;
+    --enet-num: #ffffff;
+    --enet-label: #7fa0ac;
+    --enet-eyebrow: #9fc4ce;
+    display: block;
+}
+
+.timer-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(700px 240px at 50% -20%, rgba(255, 255, 255, 0.06), transparent 60%),
+        linear-gradient(160deg, var(--enet-bg-1), var(--enet-bg-2));
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 26px 26px 28px;
+    box-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.7);
+}
+
+.timer-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+}
+
+.pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--enet-accent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--enet-accent) 55%, transparent);
+    animation: pulse 1.6s infinite;
+}
+
+.timer-card.done .pulse-dot {
+    background: var(--enet-success);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--enet-success) 70%, transparent);
+    animation: none;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--enet-accent) 55%, transparent); }
+    70% { box-shadow: 0 0 0 10px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--enet-eyebrow);
+}
+
+.timer-card.done .eyebrow {
+    color: var(--enet-success);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.cell {
+    position: relative;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)),
+        var(--enet-card);
+    border: 1px solid var(--enet-card-edge);
+    border-radius: 14px;
+    padding: 20px 6px 12px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cell::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--enet-accent), transparent);
+    opacity: 0.65;
+}
+
+.timer-card.done .cell::before {
+    background: linear-gradient(90deg, transparent, var(--enet-success), transparent);
+}
+
+.num {
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--enet-num);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+.num.flip {
+    animation: flip 0.45s ease;
+}
+
+@keyframes flip {
+    0% { transform: translateY(-22%); opacity: 0.25; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.lbl {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--enet-label);
+}
+
+.total-line {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--enet-label);
+    text-align: center;
+}
+
+.total-line b {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.empty {
+    color: var(--enet-label);
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 0;
+}
+
+/* Compact density — shrinks the natural height (~160px) */
+.timer-card.compact {
+    padding: 16px 18px 18px;
+}
+.timer-card.compact .timer-head {
+    margin-bottom: 12px;
+}
+.timer-card.compact .cards {
+    gap: 8px;
+}
+.timer-card.compact .cell {
+    padding: 12px 4px 8px;
+}
+.timer-card.compact .num {
+    font-size: 30px;
+}
+.timer-card.compact .lbl {
+    margin-top: 6px;
+    font-size: 10px;
+}
+.timer-card.compact .total-line {
+    margin-top: 12px;
+    font-size: 12px;
+}
+.timer-card.compact .dnum { font-size: 36px; }
+.timer-card.compact .dcolon { font-size: 30px; }
+.timer-card.compact .dlbl { margin-top: 6px; font-size: 9px; }
+.timer-card.compact .pill { font-size: 18px; padding: 9px 16px; }
+.timer-card.compact .minimal { font-size: 22px; }
+
+/* ===== Clock style: Digital ===== */
+.digital {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 4px 0 2px;
+}
+.dunit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.dnum {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--enet-num);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+.dlbl {
+    margin-top: 9px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--enet-label);
+}
+.dcolon {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--enet-accent);
+    margin-top: 3px;
+    animation: blink 1s steps(1) infinite;
+}
+.timer-card.done .dcolon {
+    color: var(--enet-success);
+    animation: none;
+}
+@keyframes blink {
+    50% { opacity: 0.25; }
+}
+
+/* ===== Clock style: Pill ===== */
+.pill {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--enet-card);
+    border: 1px solid var(--enet-card-edge);
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--enet-num);
+    font-variant-numeric: tabular-nums;
+}
+.pill .pdot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--enet-accent);
+    flex: 0 0 auto;
+}
+.timer-card.done .pill .pdot {
+    background: var(--enet-success);
+}
+
+/* ===== Clock style: Minimal ===== */
+.minimal {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--enet-num);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    padding: 6px 0;
+}
+
+/* Field mode — blends in like a standard record field */
+.field-mode .field-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+}
+.fdot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 auto;
+}
+.field-mode.running .fdot {
+    animation: fpulse 1.6s ease-in-out infinite;
+}
+@keyframes fpulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@media (max-width: 480px) {
+    .num { font-size: 30px; }
+    .cards { gap: 8px; }
+    .cell { padding: 16px 4px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .num.flip,
+    .pulse-dot,
+    .field-mode.running .fdot {
+        animation: none;
+    }
+}

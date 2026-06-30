@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Task Timer</masterLabel>
+    <description>Live stopwatch that counts up from a created date/time and freezes with a total once a completed date/time is set.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="createdFieldApi"
+                      type="String"
+                      label="Created Field API Name"
+                      default="CreatedDate"
+                      description="API name of the Date/Time field to count UP from (e.g. CreatedDate)."/>
+            <property name="completedFieldApi"
+                      type="String"
+                      label="Completed Field API Name"
+                      default="CompletedDateTime"
+                      description="API name of the Date/Time field that STOPS the timer when populated."/>
+            <property name="runningLabel"
+                      type="String"
+                      label="Running Text"
+                      default="Your task started"
+                      description="Heading shown while the timer is running."/>
+            <property name="completedLabel"
+                      type="String"
+                      label="Completed Text"
+                      default="You completed this task in"
+                      description="Heading shown once the task is completed."/>
+            <property name="displayMode"
+                      type="String"
+                      label="Display Mode"
+                      datasource="Card,Field"
+                      default="Card"
+                      description="Card = full visual stopwatch. Field = compact inline value that sits in the layout like a standard record field."/>
+            <property name="clockStyle"
+                      type="String"
+                      label="Clock Style"
+                      datasource="Cards,Digital,Pill,Minimal"
+                      default="Cards"
+                      description="Visual style in Card mode: Cards (flip tiles), Digital (00:00:00:00), Pill (compact chip) or Minimal (single line)."/>
+            <property name="theme"
+                      type="String"
+                      label="Theme Preset"
+                      datasource="Teal,Midnight,Slate,Light,Custom"
+                      default="Teal"
+                      description="Base colour palette. Pick Custom to set every colour by hand."/>
+            <property name="accentColor"
+                      type="String"
+                      label="Accent Colour (hex)"
+                      description="Optional override, e.g. #1ec8de. Blank = use the theme."/>
+            <property name="successColor"
+                      type="String"
+                      label="Completed Colour (hex)"
+                      description="Optional override for the completed state, e.g. #2fd29a."/>
+            <property name="backgroundColor"
+                      type="String"
+                      label="Background Colour (hex)"
+                      description="Optional override for the card background, e.g. #0a2129."/>
+            <property name="cardColor"
+                      type="String"
+                      label="Tile Colour (hex)"
+                      description="Optional override for the number tiles, e.g. #14323d."/>
+            <property name="textColor"
+                      type="String"
+                      label="Number Colour (hex)"
+                      description="Optional override for the big numbers, e.g. #ffffff."/>
+            <property name="mutedColor"
+                      type="String"
+                      label="Label Colour (hex)"
+                      description="Optional override for labels/captions, e.g. #7fa0ac."/>
+            <property name="maxWidth"
+                      type="Integer"
+                      label="Max Width (px)"
+                      default="0"
+                      description="Cap the component width in pixels. 0 = full width of the region (e.g. 520 for less than half the page)."/>
+            <property name="minHeight"
+                      type="Integer"
+                      label="Height (px)"
+                      default="0"
+                      description="Minimum card height in pixels. 0 = auto. Content stays vertically centred when taller."/>
+            <property name="density"
+                      type="String"
+                      label="Density"
+                      datasource="Comfortable,Compact"
+                      default="Comfortable"
+                      description="Compact shrinks the tiles so the card can be much shorter (down to ~160px)."/>
+            <property name="align"
+                      type="String"
+                      label="Alignment"
+                      datasource="Left,Center,Right"
+                      default="Left"
+                      description="Horizontal position when Max Width is set."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
